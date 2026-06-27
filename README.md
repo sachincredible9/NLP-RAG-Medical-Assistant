@@ -18,6 +18,27 @@ This project tackles this challenge by developing a **Retrieval-Augmented Genera
 
 ## 🛠️ Tech Stack & Architecture
 
+### System Architecture
+
+```mermaid
+graph TD
+    A[Medical PDFs / Manuals] -->|PyMuPDF & Text Splitter| B(Document Chunks)
+    B -->|Sentence Transformers| C[(ChromaDB Vector Store)]
+    
+    D[User Query] -->|Sentence Transformers| E(Query Embedding)
+    E -->|Similarity Search| C
+    C -->|Top-k Relevant Chunks| F[Context Builder]
+    
+    D --> F
+    F -->|Prompt Template| G{Mistral-7B LLM}
+    G -->|Generates Answer| H[Final AI Response]
+    
+    H -->|Input to LLM Judge| I{Evaluation System}
+    I -->|Scores 1-5| J[Groundedness & Relevance Metrics]
+```
+
+### Technologies Used
+
 - **Large Language Model (LLM):** Mistral-7B (quantized via `llama-cpp-python` for local efficiency)
 - **Frameworks:** LangChain, HuggingFace
 - **Vector Database:** ChromaDB
