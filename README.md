@@ -22,19 +22,27 @@ This project tackles this challenge by developing a **Retrieval-Augmented Genera
 
 ```mermaid
 graph TD
-    A[Medical PDFs / Manuals] -->|PyMuPDF & Text Splitter| B(Document Chunks)
-    B -->|Sentence Transformers| C[(ChromaDB Vector Store)]
-    
-    D[User Query] -->|Sentence Transformers| E(Query Embedding)
+    A[Medical PDFs / Manuals]
+    B(Document Chunks)
+    C[(ChromaDB Vector Store)]
+    D[User Query]
+    E(Query Embedding)
+    F[Context Builder]
+    G{Mistral-7B LLM}
+    H[Final AI Response]
+    I{Evaluation System}
+    J[Groundedness & Relevance Metrics]
+
+    A -->|PyMuPDF & Text Splitter| B
+    B -->|Sentence Transformers| C
+    D -->|Sentence Transformers| E
     E -->|Similarity Search| C
-    C -->|Top-k Relevant Chunks| F[Context Builder]
-    
+    C -->|Top-k Relevant Chunks| F
     D --> F
-    F -->|Prompt Template| G{Mistral-7B LLM}
-    G -->|Generates Answer| H[Final AI Response]
-    
-    H -->|Input to LLM Judge| I{Evaluation System}
-    I -->|Scores 1-5| J[Groundedness & Relevance Metrics]
+    F -->|Prompt Template| G
+    G -->|Generates Answer| H
+    H -->|Input to LLM Judge| I
+    I -->|Scores 1-5| J
 ```
 
 ### Technologies Used
