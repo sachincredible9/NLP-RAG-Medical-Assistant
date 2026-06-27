@@ -1,0 +1,17 @@
+# Ignore python virtual environments
+venv/
+env/
+.env
+
+# Ignore macOS system files
+.DS_Store
+
+# Ignore python cache
+__pycache__/
+*.pyc
+
+# Explicitly ignore Project context as requested
+Project - Context.pdf
+
+# Ignore large vector db directories if any
+medical_db/
